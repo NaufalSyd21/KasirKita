@@ -17,8 +17,8 @@ Aplikasi kasir sederhana untuk mencatat penjualan, mengelola produk, dan memanta
 ## Instalasi
 
 ```bash
-git clone https://github.com/[username]/[nama-repo].git
-cd [nama-repo]
+git clone https://github.com/NaufalSyd21/KasirKita.git
+cd KasirKita
 # [perintah install dependensi]
 # [perintah menjalankan aplikasi]
 ```
@@ -32,4 +32,4 @@ cd [nama-repo]
 
 ## Kontributor
 
-- [Nama kamu]
+- Naufal.
