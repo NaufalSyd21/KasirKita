@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KasirKita — Point of Sale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+            <path d="M9 12h6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong id="header-store-name">KasirKita</strong>
+          <span id="header-store-subtitle">Point of Sale</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-btn" data-view="pos" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Kasir</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+            <path d="M8 7h8"/>
+            <path d="M8 11h8"/>
+            <path d="M8 15h5"/>
+          </svg>
+          <span>Riwayat</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="products">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7.5 4.27 9 5.15"/>
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+          <span>Produk</span>
+          <span class="nav-badge" id="low-stock-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="reports">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <path d="M7 16v-4"/>
+            <path d="M12 16V8"/>
+            <path d="M17 16v-6"/>
+          </svg>
+          <span>Laporan</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-held-orders" aria-label="Pesanan ditahan" title="Pesanan ditahan">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M10 9v6"/>
+            <path d="M14 9v6"/>
+          </svg>
+          <span class="icon-badge" id="held-orders-badge" hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Pengaturan toko" title="Pengaturan toko">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-area">
+      <!-- ==================== VIEW: KASIR (POS) ==================== -->
+      <section id="view-pos" class="view pos-view" aria-labelledby="pos-heading">
+        <h1 id="pos-heading" class="visually-hidden">Halaman Kasir</h1>
+
+        <div class="pos-catalog">
+          <div class="catalog-toolbar">
+            <search class="search-wrap">
+              <form id="pos-search-form" role="search">
+                <label for="pos-search" class="visually-hidden">Cari nama produk atau SKU</label>
+                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="search" id="pos-search" name="q" placeholder="Cari menu atau SKU… (tekan /)" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </form>
+            </search>
+            <div class="live-clock" id="live-clock" aria-label="Waktu saat ini"></div>
+          </div>
+
+          <div class="category-bar" id="category-bar" role="group" aria-label="Filter kategori produk"></div>
+
+          <div class="product-grid-wrap">
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Cart Panel -->
+        <aside class="cart-panel" id="cart-panel" aria-label="Keranjang pesanan">
+          <div class="cart-header">
+            <div class="cart-title-row">
+              <h2>Pesanan Aktif</h2>
+              <span class="pill-count" id="cart-item-count">0 item</span>
+            </div>
+            <div class="cart-header-actions">
+              <button type="button" class="text-btn" id="btn-hold-order" title="Tahan pesanan saat ini">
+                Tahan
+              </button>
+              <button type="button" class="text-btn text-btn-danger" id="btn-clear-cart" title="Kosongkan keranjang">
+                Kosongkan
+              </button>
+              <button type="button" class="icon-btn cart-close-mobile" id="btn-close-cart-mobile" aria-label="Tutup keranjang">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"/>
+                  <path d="m6 6 12 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="order-meta">
+            <fieldset class="order-type-group">
+              <legend class="visually-hidden">Jenis pesanan</legend>
+              <label class="segment-option">
+                <input type="radio" name="orderType" value="Dine-in" checked>
+                <span>Dine-in</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="orderType" value="Takeaway">
+                <span>Takeaway</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="orderType" value="Delivery">
+                <span>Delivery</span>
+              </label>
+            </fieldset>
+
+            <div class="customer-input-row">
+              <label for="customer-name" class="visually-hidden">Nama pelanggan atau nomor meja</label>
+              <input type="text" id="customer-name" name="customerName" placeholder="Nama pelanggan / No. Meja (opsional)" maxlength="60">
+            </div>
+          </div>
+
+          <div class="cart-items" id="cart-items" aria-live="polite"></div>
+
+          <div class="cart-footer">
+            <div class="discount-control">
+              <label for="discount-value">Diskon</label>
+              <div class="discount-inputs">
+                <div class="discount-type-toggle" role="group" aria-label="Tipe diskon">
+                  <button type="button" class="disc-btn" data-disc-type="percent" aria-pressed="true">%</button>
+                  <button type="button" class="disc-btn" data-disc-type="amount" aria-pressed="false">Rp</button>
+                </div>
+                <input type="number" id="discount-value" min="0" step="any" inputmode="decimal" placeholder="0" aria-label="Nilai diskon">
+              </div>
+            </div>
+
+            <dl class="cart-summary">
+              <div class="summary-row">
+                <dt>Subtotal</dt>
+                <dd id="summary-subtotal">Rp 0</dd>
+              </div>
+              <div class="summary-row" id="summary-discount-row" hidden>
+                <dt>Diskon</dt>
+                <dd class="text-danger" id="summary-discount">-Rp 0</dd>
+              </div>
+              <div class="summary-row" id="summary-tax-row">
+                <dt id="summary-tax-label">PPN (11%)</dt>
+                <dd id="summary-tax">Rp 0</dd>
+              </div>
+              <div class="summary-row summary-total">
+                <dt>Total</dt>
+                <dd id="summary-total">Rp 0</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="btn-primary btn-pay" id="btn-open-payment" disabled>
+              Bayar Rp 0
+            </button>
+          </div>
+        </aside>
+
+        <!-- Mobile Floating Cart Trigger -->
+        <button type="button" class="mobile-cart-bar" id="btn-open-cart-mobile" aria-label="Buka keranjang pesanan">
+          <span class="mobile-cart-count" id="mobile-cart-count">0 item</span>
+          <span class="mobile-cart-cta">Lihat Pesanan</span>
+          <strong id="mobile-cart-total">Rp 0</strong>
+        </button>
+        <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+      </section>
+
+      <!-- ==================== VIEW: RIWAYAT ==================== -->
+      <section id="view-history" class="view page-view" aria-labelledby="history-heading" hidden>
+        <div class="page-header">
+          <div>
+            <h1 id="history-heading">Riwayat Transaksi</h1>
+            <p class="page-subtitle">Lihat struk, ekspor CSV, atau batalkan transaksi yang salah.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn-secondary" id="btn-export-csv">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M12 15V3"/>
+              </svg>
+              <span>Unduh CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <search class="search-wrap">
+            <form id="history-search-form" role="search">
+              <label for="history-search" class="visually-hidden">Cari invoice atau pelanggan</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input type="search" id="history-search" placeholder="Cari no. struk, pelanggan, atau item…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </form>
+          </search>
+          <div class="filter-selects">
+            <label for="history-method" class="visually-hidden">Filter metode pembayaran</label>
+            <select id="history-method">
+              <option value="all">Semua Metode</option>
+              <option value="Tunai">Tunai</option>
+              <option value="QRIS">QRIS</option>
+              <option value="Debit">Debit / Kartu</option>
+              <option value="Transfer">Transfer Bank</option>
+            </select>
+            <label for="history-status" class="visually-hidden">Filter status</label>
+            <select id="history-status">
+              <option value="all">Semua Status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div tabindex="0" role="region" aria-labelledby="history-table-caption" class="table-wrapper">
+            <table class="data-table" id="history-table">
+              <caption id="history-table-caption" class="visually-hidden">Daftar riwayat transaksi penjualan</caption>
+              <thead>
+                <tr>
+                  <th scope="col">No. Struk</th>
+                  <th scope="col">Waktu</th>
+                  <th scope="col">Pelanggan</th>
+                  <th scope="col">Item</th>
+                  <th scope="col">Metode</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="col-actions">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PRODUK ==================== -->
+      <section id="view-products" class="view page-view" aria-labelledby="products-heading" hidden>
+        <div class="page-header">
+          <div>
+            <h1 id="products-heading">Manajemen Produk</h1>
+            <p class="page-subtitle">Atur katalog, harga jual, modal, dan stok barang.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn-primary" id="btn-add-product">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+              <span>Tambah Produk</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <search class="search-wrap">
+            <form id="product-search-form" role="search">
+              <label for="product-manage-search" class="visually-hidden">Cari produk</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input type="search" id="product-manage-search" placeholder="Cari nama produk atau SKU…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </form>
+          </search>
+          <div class="filter-selects">
+            <label for="product-manage-category" class="visually-hidden">Filter kategori</label>
+            <select id="product-manage-category"></select>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="filter-low-stock">
+              <span>Stok menipis saja</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div tabindex="0" role="region" aria-labelledby="products-table-caption" class="table-wrapper">
+            <table class="data-table" id="products-table">
+              <caption id="products-table-caption" class="visually-hidden">Daftar produk dan stok toko</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Produk</th>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Kategori</th>
+                  <th scope="col">Modal</th>
+                  <th scope="col">Harga Jual</th>
+                  <th scope="col">Stok</th>
+                  <th scope="col" class="col-actions">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: LAPORAN ==================== -->
+      <section id="view-reports" class="view page-view" aria-labelledby="reports-heading" hidden>
+        <div class="page-header">
+          <div>
+            <h1 id="reports-heading">Laporan Ringkas</h1>
+            <p class="page-subtitle">Pantau performa penjualan, metode pembayaran, dan produk terlaris.</p>
+          </div>
+          <div class="period-switch" role="group" aria-label="Rentang waktu laporan">
+            <button type="button" class="period-btn" data-period="today" aria-pressed="true">Hari Ini</button>
+            <button type="button" class="period-btn" data-period="7d" aria-pressed="false">7 Hari</button>
+            <button type="button" class="period-btn" data-period="all" aria-pressed="false">Semua</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <span class="kpi-label">Total Omzet</span>
+            <strong class="kpi-value" id="kpi-revenue">Rp 0</strong>
+            <span class="kpi-sub" id="kpi-revenue-sub">Transaksi selesai</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Estimasi Laba Kotor</span>
+            <strong class="kpi-value text-accent" id="kpi-profit">Rp 0</strong>
+            <span class="kpi-sub" id="kpi-margin-sub">Margin 0%</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Jumlah Transaksi</span>
+            <strong class="kpi-value" id="kpi-orders">0</strong>
+            <span class="kpi-sub" id="kpi-avg-sub">Rata-rata Rp 0</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Item Terjual</span>
+            <strong class="kpi-value" id="kpi-items">0</strong>
+            <span class="kpi-sub" id="kpi-canceled-sub">0 dibatalkan</span>
+          </article>
+        </div>
+
+        <div class="reports-grid">
+          <article class="card panel-card panel-wide">
+            <div class="panel-head">
+              <h2>Tren Penjualan 7 Hari Terakhir</h2>
+            </div>
+            <div class="bar-chart" id="daily-sales-chart" role="img" aria-label="Grafik batang penjualan 7 hari terakhir"></div>
+          </article>
+
+          <article class="card panel-card">
+            <div class="panel-head">
+              <h2>Metode Pembayaran</h2>
+            </div>
+            <div class="breakdown-list" id="payment-breakdown"></div>
+          </article>
+
+          <article class="card panel-card">
+            <div class="panel-head">
+              <h2>Produk Terlaris</h2>
+            </div>
+            <ol class="ranking-list" id="top-products-list"></ol>
+          </article>
+
+          <article class="card panel-card">
+            <div class="panel-head">
+              <h2>Peringatan Stok Menipis</h2>
+            </div>
+            <div class="stock-alert-list" id="stock-alerts-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== DIALOG: PEMBAYARAN ==================== -->
+  <dialog id="payment-dialog" class="modal modal-md" closedby="any" aria-labelledby="payment-title">
+    <div class="modal-header">
+      <h1 id="payment-title">Pembayaran</h1>
+      <button type="button" class="icon-btn" data-close-dialog="payment-dialog" aria-label="Tutup dialog pembayaran">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="payment-form" class="modal-body" novalidate>
+      <div class="payment-total-banner">
+        <span>Total Tagihan</span>
+        <strong id="pay-due-amount">Rp 0</strong>
+      </div>
+
+      <fieldset class="payment-methods">
+        <legend>Pilih Metode Pembayaran</legend>
+        <div class="method-grid">
+          <label class="method-card">
+            <input type="radio" name="paymentMethod" value="Tunai" checked>
+            <span class="method-label">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+              <span>Tunai</span>
+            </span>
+          </label>
+          <label class="method-card">
+            <input type="radio" name="paymentMethod" value="QRIS">
+            <span class="method-label">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <path d="M14 14h3v3h-3z"/>
+                <path d="M18 18h3v3h-3z"/>
+                <path d="M21 14v1"/>
+                <path d="M14 21h1"/>
+              </svg>
+              <span>QRIS</span>
+            </span>
+          </label>
+          <label class="method-card">
+            <input type="radio" name="paymentMethod" value="Debit">
+            <span class="method-label">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20"/>
+              </svg>
+              <span>Debit / Kartu</span>
+            </span>
+          </label>
+          <label class="method-card">
+            <input type="radio" name="paymentMethod" value="Transfer">
+            <span class="method-label">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18"/>
+                <path d="M5 10v8"/>
+                <path d="M9 10v8"/>
+                <path d="M15 10v8"/>
+                <path d="M19 10v8"/>
+                <path d="M2 18h20"/>
+                <path d="m12 3 10 5H2l10-5Z"/>
+              </svg>
+              <span>Transfer</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Cash section -->
+      <div id="pay-cash-section" class="pay-detail-box">
+        <div class="field">
+          <label for="cash-received">Uang Diterima (Rp)</label>
+          <input type="text" id="cash-received" name="cashReceived" inputmode="numeric" autocomplete="off" placeholder="0" autofocus>
+          <span class="field-error" id="cash-error" aria-live="polite"></span>
+        </div>
+
+        <div class="quick-cash-grid" id="quick-cash-grid" aria-label="Nominal uang cepat"></div>
+
+        <div class="change-display" id="change-display">
+          <span>Kembalian</span>
+          <strong id="pay-change-amount">Rp 0</strong>
+        </div>
+      </div>
+
+      <!-- QRIS section -->
+      <div id="pay-qris-section" class="pay-detail-box qris-box" hidden>
+        <div class="qris-frame" id="qris-svg-container" aria-label="Kode QRIS simulasi"></div>
+        <p class="qris-caption">Minta pelanggan memindai QRIS simulasi di atas, lalu klik <strong>Selesaikan Pembayaran</strong>.</p>
+      </div>
+
+      <!-- Reference section (Debit / Transfer) -->
+      <div id="pay-ref-section" class="pay-detail-box" hidden>
+        <div class="field">
+          <label for="payment-ref">Nomor Referensi / 4 Digit Terakhir (opsional)</label>
+          <input type="text" id="payment-ref" name="paymentRef" maxlength="40" placeholder="Contoh: REF-8821 atau 4590">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-dialog="payment-dialog">Batal</button>
+        <button type="submit" class="btn-primary" id="btn-confirm-payment">Selesaikan Pembayaran</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== DIALOG: STRUK ==================== -->
+  <dialog id="receipt-dialog" class="modal modal-sm" closedby="any" aria-labelledby="receipt-title">
+    <div class="modal-header no-print">
+      <h1 id="receipt-title">Struk Transaksi</h1>
+      <button type="button" class="icon-btn" data-close-dialog="receipt-dialog" aria-label="Tutup struk">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body receipt-modal-body">
+      <div class="receipt-paper" id="receipt-content"></div>
+    </div>
+
+    <div class="modal-footer no-print">
+      <button type="button" class="btn-secondary" id="btn-copy-receipt">Salin Teks</button>
+      <button type="button" class="btn-primary" id="btn-print-receipt" autofocus>Cetak Struk</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== DIALOG: TAMBAH/EDIT PRODUK ==================== -->
+  <dialog id="product-dialog" class="modal modal-md" closedby="any" aria-labelledby="product-dialog-title">
+    <div class="modal-header">
+      <h1 id="product-dialog-title">Tambah Produk</h1>
+      <button type="button" class="icon-btn" data-close-dialog="product-dialog" aria-label="Tutup formulir produk">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="product-form" class="modal-body" novalidate>
+      <input type="hidden" id="prod-id">
+      <div class="form-grid-2">
+        <div class="field span-2">
+          <label for="prod-name">Nama Produk <span aria-hidden="true">*</span></label>
+          <input type="text" id="prod-name" name="name" required maxlength="60" placeholder="Contoh: Es Kopi Susu Gula Aren" autofocus>
+        </div>
+
+        <div class="field">
+          <label for="prod-sku">SKU / Kode <span aria-hidden="true">*</span></label>
+          <input type="text" id="prod-sku" name="sku" required maxlength="20" placeholder="KOP-007" autocorrect="off" autocapitalize="characters" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="prod-category">Kategori <span aria-hidden="true">*</span></label>
+          <select id="prod-category" name="category" required></select>
+        </div>
+
+        <div class="field">
+          <label for="prod-price">Harga Jual (Rp) <span aria-hidden="true">*</span></label>
+          <input type="number" id="prod-price" name="price" required min="0" step="100" inputmode="numeric" placeholder="22000">
+        </div>
+
+        <div class="field">
+          <label for="prod-cost">Harga Modal (Rp)</label>
+          <input type="number" id="prod-cost" name="cost" min="0" step="100" inputmode="numeric" placeholder="10000">
+        </div>
+
+        <div class="field">
+          <label for="prod-stock">Stok Saat Ini <span aria-hidden="true">*</span></label>
+          <input type="number" id="prod-stock" name="stock" required min="0" step="1" inputmode="numeric" placeholder="25">
+        </div>
+
+        <div class="field">
+          <label for="prod-color">Warna Label</label>
+          <select id="prod-color" name="color">
+            <option value="teal">Hijau Teal</option>
+            <option value="amber">Cokelat Kopi</option>
+            <option value="terracotta">Terakota</option>
+            <option value="indigo">Biru Tua</option>
+            <option value="sage">Hijau Sage</option>
+            <option value="berry">Maroon</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="field-error" id="prod-form-error" aria-live="polite"></p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-dialog="product-dialog">Batal</button>
+        <button type="submit" class="btn-primary" id="btn-save-product">Simpan Produk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== DIALOG: PESANAN DITAHAN ==================== -->
+  <dialog id="held-dialog" class="modal modal-md" closedby="any" aria-labelledby="held-title">
+    <div class="modal-header">
+      <h1 id="held-title">Pesanan Ditahan</h1>
+      <button type="button" class="icon-btn" data-close-dialog="held-dialog" aria-label="Tutup daftar pesanan ditahan">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body" id="held-orders-list"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" data-close-dialog="held-dialog" autofocus>Tutup</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== DIALOG: PENGATURAN ==================== -->
+  <dialog id="settings-dialog" class="modal modal-md" closedby="any" aria-labelledby="settings-title">
+    <div class="modal-header">
+      <h1 id="settings-title">Pengaturan Toko</h1>
+      <button type="button" class="icon-btn" data-close-dialog="settings-dialog" aria-label="Tutup pengaturan">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="settings-form" class="modal-body">
+      <div class="field">
+        <label for="set-store-name">Nama Toko</label>
+        <input type="text" id="set-store-name" name="storeName" required maxlength="50">
+      </div>
+      <div class="field">
+        <label for="set-store-address">Alamat</label>
+        <textarea id="set-store-address" name="storeAddress" rows="2" maxlength="160"></textarea>
+      </div>
+      <div class="field">
+        <label for="set-store-phone">No. Telepon</label>
+        <input type="tel" id="set-store-phone" name="storePhone" maxlength="30">
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="set-tax-enabled" name="taxEnabled">
+            <span>Aktifkan Pajak (PPN)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="set-tax-rate">Tarif PPN (%)</label>
+          <input type="number" id="set-tax-rate" name="taxRate" min="0" max="50" step="0.5" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <label for="set-receipt-footer">Catatan Bawah Struk</label>
+        <input type="text" id="set-receipt-footer" name="receiptFooter" maxlength="100">
+      </div>
+
+      <div class="danger-zone">
+        <div>
+          <strong>Data Demo</strong>
+          <p>Kembalikan katalog dan riwayat transaksi ke data awal.</p>
+        </div>
+        <button type="button" class="btn-danger-outline" id="btn-reset-demo">Reset Data</button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-dialog="settings-dialog">Batal</button>
+        <button type="submit" class="btn-primary">Simpan Pengaturan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== DIALOG: KONFIRMASI ==================== -->
+  <dialog id="confirm-dialog" class="modal modal-sm" aria-labelledby="confirm-title">
+    <div class="modal-header">
+      <h1 id="confirm-title">Konfirmasi</h1>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message"></p>
+    </div>
+    <form method="dialog" class="modal-footer">
+      <button type="submit" value="cancel" class="btn-secondary" autofocus>Batal</button>
+      <button type="submit" value="confirm" class="btn-danger" id="confirm-ok-btn">Lanjutkan</button>
+    </form>
+  </dialog>
+
+  <!-- Toast Live Region -->
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
